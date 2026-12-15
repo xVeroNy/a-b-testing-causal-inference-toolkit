@@ -130,3 +130,11 @@ def statistical_power(sample_size_per_variant, baseline_rate, effect_size, alpha
     
     return power
 
+# Step 11 - chi_square_statistic
+def chi_square_statistic(observed_counts, expected_counts):
+    # TODO: return the Pearson chi-square statistic comparing observed to expected counts.
+    observed_counts = np.asarray(observed_counts, dtype=float)
+    expected_counts = np.asarray(expected_counts, dtype=float)
+
+    return np.sum((observed_counts - expected_counts) ** 2 / expected_counts)
+
