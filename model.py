@@ -105,10 +105,11 @@ import math
 
 def required_sample_size_per_variant(baseline_rate, minimum_detectable_effect, alpha, power):
     # TODO: return the minimum per-variant sample size for a two-proportion z-test at given alpha and power.
-    p2 = baseline_rate + minimum_detectable_effect
-    p_average = (baseline_rate + p2) / 2
+    p1 = baseline_rate
+    p2 = p1 + minimum_detectable_effect
+    p_average = (p1 + p2) / 2
     z_a = standard_normal_ppf(1 - alpha / 2)
     z_p = standard_normal_ppf(power)
-    n = (z_a * math.sqrt(2 * p_average * (1 - p_average)) + z_p * math.sqrt(baseline_rate * (1 - baseline_rate) + p2* (1 - p2))) ** 2 / minimum_detectable_effect ** 2
+    n = (z_a * math.sqrt(2 * p_average * (1 - p_average)) + z_p * math.sqrt(p1 * (1 - p1) + p2* (1 - p2))) ** 2 / minimum_detectable_effect ** 2
     return math.ceil(n)
 
