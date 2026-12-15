@@ -16,3 +16,46 @@ def standard_normal_cdf(z):
     phi = 0.5 * (1 + f(z / np.sqrt(2)))
     return phi
 
+# Step 2 - standard_normal_ppf
+import math
+
+# Acklam inverse normal CDF coefficients
+_A = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
+       1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00]
+_B = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+       6.680131188771972e+01, -1.328068155288572e+01]
+_C = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+      -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00]
+_D = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00,
+       3.754408661907416e+00]
+
+def _horner(coeffs, x):
+    ans = 0
+    for coef in coeffs:
+        ans = ans * x + coef
+    return ans
+
+def standard_normal_ppf(p):
+    """Return z such that Phi(z) = p for p in (0, 1)."""
+    # TODO: implement a rational approximation to the inverse standard normal CDF
+    p_low = 0.02425
+    p_high = 1 - p_low 
+
+    if p <= 0:
+        return -math.inf
+    elif p >= 1:
+        return math.inf
+    
+    if p <= p_low:
+        q = math.sqrt(-2 * math.log(p))
+        z = _horner(_C, q) / _horner(_D + [1.0], q)
+    elif p_low <= p <= p_high:
+        q = p - 0.5
+        r = q ** 2
+        z = q * _horner(_A, r) / _horner(_B + [1.0], r)
+    elif p >= p_high:
+        q = math.sqrt(-2 * math.log(1 - p))
+        z = - _horner(_C, q) / _horner(_D + [1.0], q)
+
+    return z
+
