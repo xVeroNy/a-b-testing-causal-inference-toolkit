@@ -113,3 +113,20 @@ def required_sample_size_per_variant(baseline_rate, minimum_detectable_effect, a
     n = (z_a * math.sqrt(2 * p_average * (1 - p_average)) + z_p * math.sqrt(p1 * (1 - p1) + p2* (1 - p2))) ** 2 / minimum_detectable_effect ** 2
     return math.ceil(n)
 
+# Step 10 - statistical_power
+import math
+
+def statistical_power(sample_size_per_variant, baseline_rate, effect_size, alpha):
+    # TODO: return the power of a two-proportion z-test for the given design
+    p1 = baseline_rate
+    p2 = p1 + effect_size
+    p_average = (p1 + p2) / 2
+    n = sample_size_per_variant
+
+    se0 = math.sqrt(2 * p_average * (1 - p_average) / n)
+    se1 = math.sqrt( p1 * (1 - p1) / n + p2 * (1- p2) / n)
+    z_a = standard_normal_ppf(1 - alpha / 2)
+    power = standard_normal_cdf((abs(p2 - p1) - z_a * se0) / se1)
+    
+    return power
+
