@@ -189,3 +189,12 @@ def benjamini_hochberg_correction(p_values, alpha):
     final_mask[p_sort[:k+1]] = True
     return final_mask
 
+# Step 15 - group_mean_change
+def group_mean_change(pre_outcomes, post_outcomes):
+    # TODO: return mean(post_outcomes) - mean(pre_outcomes) as a float
+    pre_outcomes = np.asarray(pre_outcomes, dtype=float)
+    post_outcomes = np.asarray(post_outcomes, dtype=float)
+    post_mean = np.mean(post_outcomes)
+    pre_mean = np.mean(pre_outcomes)
+    return float(post_mean - pre_mean)
+
