@@ -138,3 +138,20 @@ def chi_square_statistic(observed_counts, expected_counts):
 
     return np.sum((observed_counts - expected_counts) ** 2 / expected_counts)
 
+# Step 12 - sample_ratio_mismatch_check
+import math
+import numpy as np
+
+def sample_ratio_mismatch_check(observed_counts, expected_ratios, alpha):
+    # TODO: return dict with 'chi_square', 'p_value', 'srm_detected' for the two-group SRM test
+    observed_counts = np.asarray(observed_counts, dtype=float)
+    expected_ratios = np.asarray(expected_ratios, dtype=float)
+    expected_counts = np.sum(observed_counts) * expected_ratios
+    chi_square = chi_square_statistic(observed_counts, expected_counts)
+    p_value = 2 * (1 - standard_normal_cdf(np.sqrt(chi_square)))
+    srm_detected = p_value < alpha
+    return {"chi_square": chi_square,
+            "p_value": p_value,
+            "srm_detected": srm_detected,
+            }
+
