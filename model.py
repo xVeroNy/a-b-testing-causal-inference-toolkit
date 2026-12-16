@@ -233,3 +233,17 @@ def did_effect_from_regression(treatment_indicator, post_indicator, outcomes):
     interaction_coef = ols_normal_equations(X, y)[3]
     return float(interaction_coef)
 
+# Step 20 - fit_synthetic_control_weights
+def fit_synthetic_control_weights(treated_pre, donor_pre, num_iterations=5000, learning_rate=0.01):
+    # TODO: fit non-negative donor weights that sum to 1 so donor_pre @ w approximates treated_pre.
+    theta = np.zeros(donor_pre.shape[1])
+    
+    for i in range(num_iterations):
+        exp_w = np.exp(theta)
+        w = exp_w / sum(exp_w)
+        r = donor_pre @ w - treated_pre
+        grad = (donor_pre.T @ r)
+        g_theta = w * (grad - np.dot(w, grad))
+        theta = theta - learning_rate * g_theta
+    return w
+
