@@ -169,3 +169,23 @@ def bonferroni_correction(p_values, alpha):
         edgecase = np.zeros(0, dtype=bool)
         return edgecase
 
+# Step 14 - benjamini_hochberg_correction
+import numpy as np
+
+def benjamini_hochberg_correction(p_values, alpha):
+    """Return a boolean array marking BH-significant hypotheses at level alpha."""
+    # TODO: apply the Benjamini-Hochberg FDR procedure and return a mask in original order.
+    p_values = np.asarray(p_values, dtype=float)
+    m = len(p_values)
+    p_sort = np.argsort(p_values)
+    sorted_p = p_values[p_sort]
+    ranks = np.arange(1, m + 1)
+    mask = ranks * alpha / m >= sorted_p
+    if np.any(mask) == True:
+        k = np.max(np.where(mask)[0])
+    else:
+        k = -1 # this marks nothing as significant in final_mask
+    final_mask = np.zeros(m, dtype=bool)
+    final_mask[p_sort[:k+1]] = True
+    return final_mask
+
