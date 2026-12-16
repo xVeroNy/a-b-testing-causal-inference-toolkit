@@ -205,3 +205,13 @@ def difference_in_differences_simple(treated_pre, treated_post, control_pre, con
     control_pre_mean = group_mean_change(control_pre, control_post)
     return treated_pre_mean - control_pre_mean
 
+# Step 17 - build_did_design_matrix
+def build_did_design_matrix(treatment_indicator, post_indicator):
+    # TODO: return an (n, 4) matrix with columns [intercept, treatment, post, treatment*post].
+    treatment_indicator = np.asarray(treatment_indicator, dtype=float)
+    post_indicator = np.asarray(post_indicator, dtype=float)
+    n = len(treatment_indicator)
+    intercept_col = np.ones(n)
+    interaction = intercept_col * treatment_indicator * post_indicator
+    return np.column_stack([intercept_col, treatment_indicator, post_indicator, interaction])
+
