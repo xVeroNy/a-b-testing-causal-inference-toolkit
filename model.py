@@ -155,3 +155,17 @@ def sample_ratio_mismatch_check(observed_counts, expected_ratios, alpha):
             "srm_detected": srm_detected,
             }
 
+# Step 13 - bonferroni_correction
+import numpy as np
+
+def bonferroni_correction(p_values, alpha):
+    # TODO: return a boolean numpy array marking which p-values are significant after Bonferroni.
+    p_values = np.asarray(p_values, dtype=float)
+    m = len(p_values)
+    if m != 0:
+        threshold = p_values <= alpha / m
+        return threshold
+    else:   
+        edgecase = np.zeros(0, dtype=bool)
+        return edgecase
+
