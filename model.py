@@ -215,3 +215,13 @@ def build_did_design_matrix(treatment_indicator, post_indicator):
     interaction = intercept_col * treatment_indicator * post_indicator
     return np.column_stack([intercept_col, treatment_indicator, post_indicator, interaction])
 
+# Step 18 - ols_normal_equations
+def ols_normal_equations(design_matrix, outcomes):
+    # TODO: Fit an OLS regression by solving the normal equations and return the coefficient vector.
+    X = design_matrix
+    y = outcomes
+    A = X.T @ X
+    b = X.T @ y
+    beta = np.linalg.solve(A, b)
+    return beta
+
