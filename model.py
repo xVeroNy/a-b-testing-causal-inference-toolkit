@@ -260,3 +260,33 @@ def synthetic_control_effect(treated_post, donor_post, weights):
             "gap": gap,
             "average_effect": average_effect}
 
+# Step 22 - ship_decision
+def ship_decision(primary_result, guardrail_results):
+    # TODO: Combine primary and guardrail outcomes into a ship/no-ship decision dict.
+    effect = primary_result["effect"]
+    p_value = primary_result["p_value"]
+    alpha = primary_result["alpha"]
+    
+    if p_value >= alpha:
+        return {"ship": False,
+                "reason": "primary metric not significant",
+                }
+    elif effect <= 0:
+        return {"ship": False,
+                "reason": "primary metric effect not positive",
+                }
+    else:
+        for i, g in enumerate(guardrail_results):
+            significant = g["p_value"] < g["alpha"]
+            if g["harm_direction"] == "negative":
+                harmed = g["effect"] < 0
+            elif g["harm_direction"] == "positive":
+                harmed = g["effect"] > 0
+            if significant and harmed:
+                return {"ship": False,
+                        "reason": f'guardrail {i} harmed',
+                        }
+    return {"ship": True,
+            "reason": "ship",
+            }
+
