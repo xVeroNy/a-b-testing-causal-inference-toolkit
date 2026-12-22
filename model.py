@@ -37,7 +37,7 @@ def _horner(coeffs, x):
 
 def standard_normal_ppf(p):
     """Return z such that Phi(z) = p for p in (0, 1)."""
-    # TODO: implement a rational approximation to the inverse standard normal CDF
+    # implement a rational approximation to the inverse standard normal CDF
     p_low = 0.02425
     p_high = 1 - p_low 
 
