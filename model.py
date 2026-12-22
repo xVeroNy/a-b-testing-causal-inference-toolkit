@@ -11,7 +11,7 @@ import math
 import numpy as np
 
 def standard_normal_cdf(z):
-    # TODO: return P(Z <= z) for a standard normal Z, supporting float or numpy array input
+    # return P(Z <= z) for a standard normal Z, supporting float or numpy array input
     f = np.vectorize(math.erf)
     phi = 0.5 * (1 + f(z / np.sqrt(2)))
     return phi
