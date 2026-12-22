@@ -217,7 +217,7 @@ def build_did_design_matrix(treatment_indicator, post_indicator):
 
 # Step 18 - ols_normal_equations
 def ols_normal_equations(design_matrix, outcomes):
-    # TODO: Fit an OLS regression by solving the normal equations and return the coefficient vector.
+    # Fit an OLS regression by solving the normal equations and return the coefficient vector.
     X = design_matrix
     y = outcomes
     A = X.T @ X
