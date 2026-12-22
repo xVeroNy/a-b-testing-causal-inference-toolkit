@@ -141,7 +141,10 @@ import math
 import numpy as np
 
 def sample_ratio_mismatch_check(observed_counts, expected_ratios, alpha):
-    # return dict with 'chi_square', 'p_value', 'srm_detected' for the two-group SRM test
+    """Run the two-group sample ratio mismatch test.
+
+    Returns a dict with chi_square, p_value and srm_detected.
+    """
     observed_counts = np.asarray(observed_counts, dtype=float)
     expected_ratios = np.asarray(expected_ratios, dtype=float)
     expected_counts = np.sum(observed_counts) * expected_ratios
