@@ -79,7 +79,7 @@ def two_proportion_z_statistic(p_a, p_b, pooled_se):
 
 # Step 6 - two_sided_p_value
 def two_sided_p_value(z):
-    # TODO: convert a z-statistic into a two-sided p-value under the standard normal
+    # convert a z-statistic into a two-sided p-value under the standard normal
     return 2 * (1 - standard_normal_cdf(abs(z)))
 
 # Step 7 - unpooled_standard_error
