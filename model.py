@@ -74,7 +74,7 @@ def pooled_standard_error(pooled_p, total_a, total_b):
 
 # Step 5 - two_proportion_z_statistic
 def two_proportion_z_statistic(p_a, p_b, pooled_se):
-    # TODO: return the z-statistic for a two-proportion test using p_b - p_a and pooled_se
+    # return the z-statistic for a two-proportion test using p_b - p_a and pooled_se
     return (p_b - p_a) / pooled_se
 
 # Step 6 - two_sided_p_value
