@@ -115,7 +115,7 @@ def required_sample_size_per_variant(baseline_rate, minimum_detectable_effect, a
 import math
 
 def statistical_power(sample_size_per_variant, baseline_rate, effect_size, alpha):
-    # return the power of a two-proportion z-test for the given design
+    """Return the power of a two-proportion z-test for the given design."""
     p1 = baseline_rate
     p2 = p1 + effect_size
     p_average = (p1 + p2) / 2
