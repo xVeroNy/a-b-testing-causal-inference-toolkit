@@ -207,7 +207,7 @@ def difference_in_differences_simple(treated_pre, treated_post, control_pre, con
 
 # Step 17 - build_did_design_matrix
 def build_did_design_matrix(treatment_indicator, post_indicator):
-    # TODO: return an (n, 4) matrix with columns [intercept, treatment, post, treatment*post].
+    # return an (n, 4) matrix with columns [intercept, treatment, post, treatment*post].
     treatment_indicator = np.asarray(treatment_indicator, dtype=float)
     post_indicator = np.asarray(post_indicator, dtype=float)
     n = len(treatment_indicator)
