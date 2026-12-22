@@ -262,7 +262,7 @@ def synthetic_control_effect(treated_post, donor_post, weights):
 
 # Step 22 - ship_decision
 def ship_decision(primary_result, guardrail_results):
-    # TODO: Combine primary and guardrail outcomes into a ship/no-ship decision dict.
+    # Combine primary and guardrail outcomes into a ship/no-ship decision dict.
     effect = primary_result["effect"]
     p_value = primary_result["p_value"]
     alpha = primary_result["alpha"]
