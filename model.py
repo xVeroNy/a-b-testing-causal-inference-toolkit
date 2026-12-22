@@ -159,7 +159,7 @@ def sample_ratio_mismatch_check(observed_counts, expected_ratios, alpha):
 import numpy as np
 
 def bonferroni_correction(p_values, alpha):
-    # TODO: return a boolean numpy array marking which p-values are significant after Bonferroni.
+    # return a boolean numpy array marking which p-values are significant after Bonferroni.
     p_values = np.asarray(p_values, dtype=float)
     m = len(p_values)
     if m != 0:
