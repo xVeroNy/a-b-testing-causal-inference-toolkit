@@ -200,7 +200,7 @@ def group_mean_change(pre_outcomes, post_outcomes):
 
 # Step 16 - difference_in_differences_simple
 def difference_in_differences_simple(treated_pre, treated_post, control_pre, control_post):
-    # return treated group's pre->post change minus control group's pre->post change.
+    """Return the pre-to-post change of the treated group minus that of the control group."""
     treated_pre_mean = group_mean_change(treated_pre, treated_post)
     control_pre_mean = group_mean_change(control_pre, control_post)
     return treated_pre_mean - control_pre_mean
