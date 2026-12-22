@@ -102,7 +102,7 @@ def confidence_interval_from_se(point_estimate, standard_error, confidence_level
 import math
 
 def required_sample_size_per_variant(baseline_rate, minimum_detectable_effect, alpha, power):
-    # return the minimum per-variant sample size for a two-proportion z-test at given alpha and power.
+    """Return the minimum per-variant sample size for a two-proportion z-test at given alpha and power."""
     p1 = baseline_rate
     p2 = p1 + minimum_detectable_effect
     p_average = (p1 + p2) / 2
