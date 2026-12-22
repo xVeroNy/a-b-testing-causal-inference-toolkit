@@ -249,7 +249,7 @@ def fit_synthetic_control_weights(treated_pre, donor_pre, num_iterations=5000, l
 
 # Step 21 - synthetic_control_effect
 def synthetic_control_effect(treated_post, donor_post, weights):
-    # build synthetic series, per-period gap, and average post-period effect
+    """Return the synthetic series, per-period gap and average post-period effect."""
     treated_post =np.asarray(treated_post, dtype=float)
     donor_post = np.asarray(donor_post, dtype=float)
     synthetic = np.dot(donor_post, weights)
