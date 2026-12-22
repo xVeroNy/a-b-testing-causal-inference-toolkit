@@ -174,7 +174,7 @@ import numpy as np
 
 def benjamini_hochberg_correction(p_values, alpha):
     """Return a boolean array marking BH-significant hypotheses at level alpha."""
-    # TODO: apply the Benjamini-Hochberg FDR procedure and return a mask in original order.
+    # apply the Benjamini-Hochberg FDR procedure and return a mask in original order.
     p_values = np.asarray(p_values, dtype=float)
     m = len(p_values)
     p_sort = np.argsort(p_values)
