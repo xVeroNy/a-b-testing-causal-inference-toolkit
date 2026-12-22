@@ -227,7 +227,7 @@ def ols_normal_equations(design_matrix, outcomes):
 
 # Step 19 - did_effect_from_regression
 def did_effect_from_regression(treatment_indicator, post_indicator, outcomes):
-    # fit DiD via OLS and return the interaction coefficient as a float.
+    """Fit difference-in-differences via OLS and return the interaction coefficient."""
     y = outcomes
     X = build_did_design_matrix(treatment_indicator, post_indicator)
     interaction_coef = ols_normal_equations(X, y)[3]
